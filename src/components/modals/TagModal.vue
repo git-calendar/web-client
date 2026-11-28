@@ -4,7 +4,8 @@ import { toColorId } from '@/colors';
 import { settings } from '@/services/settings';
 import { useAlertModal } from '@/composables/modals/useAlertModal';
 import { useTagModal } from '@/composables/modals/useTagModal';
-import { refreshCalendars } from '@/services/calendarCache';
+import { getCalendar, refreshCalendars } from '@/services/calendarCache';
+import { notifyEventsChanged } from '@/composables/useEventsRefresh';
 import { syncAllWrapper } from '@/services/gitSync';
 import { logError } from '@/services/errorHandling';
 import type { Tag } from '@/types/core';
@@ -17,6 +18,9 @@ const { alert } = useAlertModal();
 
 const isSaving = ref(false);
 const isDeleting = ref(false);
+const isConfirmingDelete = ref(false);
+const deleteMode = ref<'move' | 'delete'>('move');
+const moveToId = ref(''); // '' = untagged
 const isLocked = computed(() => isSaving.value || isDeleting.value);
 
 const form = reactive({
@@ -44,6 +48,10 @@ const isNew = computed(() => {
   return thisModal.tag.value?.id === undefined;
 });
 const isUntagged = computed(() => thisModal.tag.value?.id === '');
+const otherTags = computed(() => {
+  const calendar = thisModal.calendarName.value ? getCalendar(thisModal.calendarName.value) : undefined;
+  return calendar?.tags.filter((tag) => tag.id !== thisModal.tag.value?.id) ?? [];
+});
 
 function updateFormFromTag(tag: Tag | undefined) {
   if (!tag) return;
@@ -111,9 +119,10 @@ async function deleteTag() {
 
   isDeleting.value = true;
   try {
-    await CalendarCore.removeTag(thisModal.calendarName.value, tag.id);
+    await CalendarCore.removeTag(thisModal.calendarName.value, tag.id, deleteMode.value === 'delete', moveToId.value);
     void syncAllWrapper();
     refreshCalendars();
+    notifyEventsChanged();
     thisModal.close();
   } catch (err) {
     logError(err, thisModal.calendarName.value);
@@ -145,7 +154,34 @@ onMounted(async () => {
 
 <template>
   <div id="tag-modal" class="modal">
-    <form @submit.prevent="saveTag" :aria-busy="isLocked">
+    <form v-if="isConfirmingDelete" @submit.prevent="deleteTag" :aria-busy="isLocked">
+      <fieldset :disabled="isLocked">
+        <p>{{ $t('tag.deleteEventsQuestion', { name: form.name }) }}</p>
+
+        <div class="delete-options">
+          <label>
+            <input v-model="deleteMode" type="radio" name="delete-mode" value="move" />
+            {{ $t('tag.moveTo') }}
+            <select v-model="moveToId" name="move-to" :disabled="deleteMode !== 'move'" :aria-label="$t('tag.moveTo')">
+              <option value="">{{ $t('tag.notag') }}</option>
+              <option v-for="tag in otherTags" :key="tag.id" :value="tag.id">{{ tag.name }}</option>
+            </select>
+          </label>
+          <label>
+            <input v-model="deleteMode" type="radio" name="delete-mode" value="delete" />
+            {{ $t('tag.deleteEvents') }}
+          </label>
+        </div>
+
+        <div class="bottom-btns">
+          <button type="submit" class="delete-btn">
+            {{ isDeleting ? $t('deletingBtn') : $t('deleteBtn') }}
+          </button>
+          <button type="button" @click="isConfirmingDelete = false">{{ $t('cancelBtn') }}</button>
+        </div>
+      </fieldset>
+    </form>
+    <form v-else @submit.prevent="saveTag" :aria-busy="isLocked">
       <fieldset :disabled="isLocked">
         <input v-if="isUntagged" type="text" name="name" :value="$t('tag.notag')" readonly disabled />
         <input
@@ -172,8 +208,13 @@ onMounted(async () => {
             {{ isSaving ? $t('savingBtn') : $t('saveBtn') }}
           </button>
           <button type="button" @click="thisModal.close">{{ $t('closeBtn') }}</button>
-          <button v-if="!thisModal.isNew.value && !isUntagged" type="button" @click="deleteTag" class="delete-btn">
-            {{ isDeleting ? $t('deletingBtn') : $t('deleteBtn') }}
+          <button
+            v-if="!thisModal.isNew.value && !isUntagged"
+            type="button"
+            @click="isConfirmingDelete = true"
+            class="delete-btn"
+          >
+            {{ $t('deleteBtn') }}
           </button>
         </div>
       </fieldset>
@@ -189,6 +230,45 @@ onMounted(async () => {
 
   > form {
     width: min(90%, 20rem);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .delete-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+
+      &:has(select) {
+        width: auto; /* let the select fill the row */
+      }
+    }
+  }
+
+  input[type='radio'] {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    padding: 0;
+    border: 0.2rem solid var(--sidebar-btn-bg-color);
+    border-radius: 50%;
+
+    &:hover:not(:focus):not(:disabled) {
+      background-color: var(--btn-bg-color);
+      filter: brightness(140%);
+    }
+
+    &:checked,
+    &:checked:hover:not(:focus):not(:disabled) {
+      background-color: var(--text-color);
+    }
   }
 }
 </style>

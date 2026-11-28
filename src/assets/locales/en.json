@@ -85,7 +85,10 @@
     "name": "Name",
     "color": "Color",
     "notag": "Untagged",
-    "create": "Create tag"
+    "create": "Create tag",
+    "deleteEventsQuestion": "What should happen to events tagged \"{name}\"?",
+    "moveTo": "Move to",
+    "deleteEvents": "Delete them"
   },
   "views": {
     "4d": {

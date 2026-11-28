@@ -47,8 +47,8 @@ button {
   }
 }
 
-/* prevents wrapped controls from inheriting label hover */
-label:has(input, select) {
+/* prevents wrapped controls from inheriting label hover (checkbox/radio labels stay clickable) */
+label:has(input, select):not(:has(input[type='checkbox'], input[type='radio'])) {
   pointer-events: none;
 
   :is(input, select) {
@@ -159,8 +159,13 @@ input[type='checkbox']:checked::before {
 }
 
 select,
-label:has(input[type='checkbox']) {
+label:has(input[type='checkbox'], input[type='radio']) {
   cursor: pointer;
+}
+
+/* only the text is clickable, not the empty space next to it */
+label:has(input[type='checkbox'], input[type='radio']) {
+  width: fit-content;
 }
 
 label:active > input[type='checkbox']::before {

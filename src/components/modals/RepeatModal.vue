@@ -234,7 +234,6 @@ input[type='number'] {
 
 .ends label {
   grid-column: 2;
-  cursor: pointer;
 }
 
 input[type='radio'] {

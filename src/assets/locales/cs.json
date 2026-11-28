@@ -85,7 +85,10 @@
     "name": "Jméno",
     "color": "Barva",
     "notag": "Bez štítku",
-    "create": "Vytvořit štítek"
+    "create": "Vytvořit štítek",
+    "deleteEventsQuestion": "Co se má stát s událostmi se štítkem \"{name}\"?",
+    "moveTo": "Přesunout do",
+    "deleteEvents": "Smazat je"
   },
   "views": {
     "4d": {

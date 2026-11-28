@@ -72,7 +72,7 @@ export interface CalendarApi {
 
   createTag(calendar: string, tag: Tag): Tag;
   updateTag(calendar: string, tag: Tag): Tag;
-  removeTag(calendar: string, id: string): void;
+  removeTag(calendar: string, id: string, deleteEvents: boolean, moveToId: string): void;
 
   setCorsProxy(url: string): void;
   syncAll(): void;
