@@ -9,6 +9,7 @@ import { useTagModal } from '@/composables/modals/useTagModal';
 import { useSidebar } from '@/composables/useSidebar';
 import { DateTime } from 'luxon';
 import type { CalendarView } from '@/services/settings';
+import { CALENDAR_VIEWS } from '@/constants';
 
 const calendarModal = useCalendarModal();
 const tagModal = useTagModal();
@@ -22,6 +23,13 @@ export function useKeyboard() {
       name: 'calendar',
       params: { ...router.currentRoute.value.params, view },
     });
+  }
+
+  // CALENDAR_VIEWS is ordered from most zoomed in to most zoomed out
+  function zoomView(step: -1 | 1) {
+    const currentView = String(router.currentRoute.value.params.view) as CalendarView;
+    const next = CALENDAR_VIEWS[CALENDAR_VIEWS.indexOf(currentView) + step];
+    if (next) switchView(next);
   }
 
   function inputNeededElsewhere(): boolean {
@@ -90,6 +98,20 @@ export function useKeyboard() {
       if (inputNeededElsewhere()) return;
       e.preventDefault();
       moveView(false, router);
+    });
+
+    // ↑ -> zoom out (4 days -> week -> month)
+    onKeyStroke('ArrowUp', (e) => {
+      if (inputNeededElsewhere()) return;
+      e.preventDefault();
+      zoomView(1);
+    });
+
+    // ↓ -> zoom in (month -> week -> 4 days)
+    onKeyStroke('ArrowDown', (e) => {
+      if (inputNeededElsewhere()) return;
+      e.preventDefault();
+      zoomView(-1);
     });
 
     // ESC -> close modal

@@ -125,6 +125,8 @@
           <li><kbd>M</kbd> Switch to the month view</li>
           <li><kbd>←</kbd> Move to the previous period</li>
           <li><kbd>→</kbd> Move to the next period</li>
+          <li><kbd>↑</kbd> Zoom out (four days -> week -> month)</li>
+          <li><kbd>↓</kbd> Zoom in (month -> week -> four days)</li>
           <li><kbd>S</kbd> Show or hide the sidebar</li>
           <li><kbd>Esc</kbd> Close the open dialog</li>
         </ul>
