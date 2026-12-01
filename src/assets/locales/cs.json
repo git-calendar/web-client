@@ -44,7 +44,8 @@
       "atStart": "Na začátku události",
       "minutesBefore": "{count} minut předem",
       "hoursBefore": "{count} hodinu předem | {count} hodiny předem | {count} hodin předem",
-      "daysBefore": "{count} den předem | {count} dny předem | {count} dní předem"
+      "daysBefore": "{count} den předem | {count} dny předem | {count} dní předem",
+      "weeksBefore": "{count} týden předem | {count} týdny předem | {count} týdnů předem"
     },
     "repeat": {
       "repeat": "Opakování",

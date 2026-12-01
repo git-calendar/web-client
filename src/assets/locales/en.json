@@ -44,7 +44,8 @@
       "atStart": "At event start",
       "minutesBefore": "{count} minutes before",
       "hoursBefore": "{count} hour before | {count} hours before",
-      "daysBefore": "{count} day before | {count} days before"
+      "daysBefore": "{count} day before | {count} days before",
+      "weeksBefore": "{count} week before | {count} weeks before"
     },
     "repeat": {
       "repeat": "Repeat",
