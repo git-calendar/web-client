@@ -8,6 +8,7 @@ import CursorToday from '@/components/timeline/CursorToday.vue';
 import TimelineEvent from '@/components/timeline/TimelineEvent.vue';
 import { useEventModal } from '@/composables/modals/useEventModal';
 import type { CalendarDragController } from '@/composables/useCalendarDrag';
+import { compareEventTieBreak } from '@/utils/eventOrder';
 
 type LaidOutEvent = CalendarEvent & {
   layoutStyle: CSSProperties;
@@ -188,12 +189,13 @@ function eventEnd(event: CalendarEvent) {
 }
 
 function byTime(a: CalendarEvent, b: CalendarEvent) {
-  const startDifference = eventStart(a) - eventStart(b);
-  if (startDifference !== 0) {
-    return startDifference;
-  }
-
-  return eventEnd(a) - eventEnd(b);
+  return (
+    eventStart(a) - eventStart(b) ||
+    eventEnd(a) - eventEnd(b) ||
+    a.from.toMillis() - b.from.toMillis() ||
+    a.to.toMillis() - b.to.toMillis() ||
+    compareEventTieBreak(a, b)
+  );
 }
 
 function secondsToRem(seconds: number) {

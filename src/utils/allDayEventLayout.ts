@@ -1,5 +1,6 @@
 import type { DateTime } from 'luxon';
 import type { CalendarEvent } from '@/types/core';
+import { compareEventTieBreak } from './eventOrder.ts';
 
 export type VisibleDayRange = {
   startIndex: number;
@@ -54,7 +55,8 @@ export function getVisibleEventsByDay(
       a.startIndex - b.startIndex ||
       b.span - a.span ||
       a.event.from.toMillis() - b.event.from.toMillis() ||
-      a.event.to.toMillis() - b.event.to.toMillis(),
+      a.event.to.toMillis() - b.event.to.toMillis() ||
+      compareEventTieBreak(a.event, b.event),
   );
 
   return visibleEvents;
