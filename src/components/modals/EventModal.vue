@@ -17,6 +17,8 @@ import { notifyEventsChanged } from '@/composables/useEventsRefresh';
 import { cachedCalendars, getDefaultCalendar, getTag, loadCalendars } from '@/services/calendarCache';
 import { getAllDayEndDate, isWholeDay } from '@/utils';
 import { getEventColorCSSVariable, toColorId } from '@/colors';
+import { locationLink } from '@/utils/eventLocation';
+import { FiMap, FiVideo } from 'vue-icons-plus/fi';
 
 const repeatEndOptions = [
   { value: 'never', translationKey: 'never' },
@@ -69,6 +71,8 @@ const isReadonly = computed(
   () => cachedCalendars.value.find((calendar) => calendar.name === thisModal.event.value?.calendar)?.readonly ?? false,
 );
 const selectedTagColor = computed(() => getEventColorCSSVariable(toColorId(getTag(form.calendar, form.tagId)?.color)));
+// the location's web link, or a map search for it
+const locationTarget = computed(() => locationLink(form.location));
 
 const form = reactive({
   title: '',
@@ -614,13 +618,29 @@ onMounted(async () => {
           </div>
         </div>
 
-        <input
-          type="text"
-          name="location"
-          :placeholder="$t('event.location')"
-          autocomplete="none"
-          v-model="form.location"
-        />
+        <div class="location-field">
+          <input
+            type="text"
+            name="location"
+            :placeholder="$t('event.location')"
+            autocomplete="none"
+            v-model="form.location"
+            :class="{ 'has-link': locationTarget }"
+          />
+          <!-- a link, not a button: a disabled fieldset (read-only calendars) does not disable links -->
+          <a
+            v-if="locationTarget"
+            class="location-link"
+            :href="locationTarget.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            :title="$t(locationTarget.isWebLink ? 'event.openLink' : 'event.showOnMap')"
+            :aria-label="$t(locationTarget.isWebLink ? 'event.openLink' : 'event.showOnMap')"
+          >
+            <FiVideo v-if="locationTarget.isWebLink" />
+            <FiMap v-else />
+          </a>
+        </div>
 
         <textarea name="description" rows="3" :placeholder="$t('event.description')" v-model="form.description" />
       </fieldset>
@@ -727,6 +747,41 @@ label:has(select[name='end']) {
 
   > input[type='time'] {
     flex: 0 1 7rem;
+  }
+}
+
+.location-field {
+  position: relative;
+
+  > input {
+    width: 100%;
+
+    &.has-link {
+      padding-right: 2.2rem;
+    }
+  }
+}
+
+.location-link {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  color: var(--text-color);
+  opacity: 0.7;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
+
+  > svg {
+    width: 1rem;
+    height: 1rem;
   }
 }
 
