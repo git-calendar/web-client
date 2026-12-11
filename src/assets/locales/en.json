@@ -33,6 +33,8 @@
     "title": "Title",
     "description": "Description",
     "location": "Location",
+    "openLink": "Open link",
+    "showOnMap": "Show on Google Maps",
     "from": "From",
     "to": "To",
     "entireDay": "Entire day",

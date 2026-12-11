@@ -33,6 +33,8 @@
     "title": "Název",
     "description": "Popis",
     "location": "Lokace",
+    "openLink": "Otevřít odkaz",
+    "showOnMap": "Zobrazit v Google Mapách",
     "from": "Od",
     "to": "Do",
     "entireDay": "Celý den",
