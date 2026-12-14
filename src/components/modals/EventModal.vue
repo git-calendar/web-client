@@ -18,7 +18,7 @@ import { cachedCalendars, getDefaultCalendar, getTag, loadCalendars } from '@/se
 import { getAllDayEndDate, isWholeDay } from '@/utils';
 import { getEventColorCSSVariable, toColorId } from '@/colors';
 import { locationLink } from '@/utils/eventLocation';
-import { FiMap, FiVideo } from 'vue-icons-plus/fi';
+import { FiArrowUpRight, FiMap } from 'vue-icons-plus/fi';
 
 const repeatEndOptions = [
   { value: 'never', translationKey: 'never' },
@@ -635,7 +635,7 @@ onMounted(async () => {
             :title="$t(locationTarget.isWebLink ? 'event.openLink' : 'event.showOnMap')"
             :aria-label="$t(locationTarget.isWebLink ? 'event.openLink' : 'event.showOnMap')"
           >
-            <FiVideo v-if="locationTarget.isWebLink" />
+            <FiArrowUpRight v-if="locationTarget.isWebLink" />
             <FiMap v-else />
           </a>
         </div>
