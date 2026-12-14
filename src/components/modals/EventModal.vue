@@ -18,6 +18,7 @@ import { cachedCalendars, getDefaultCalendar, getTag, loadCalendars } from '@/se
 import { getAllDayEndDate, isWholeDay } from '@/utils';
 import { getEventColorCSSVariable, toColorId } from '@/colors';
 import { locationLink } from '@/utils/eventLocation';
+import { mapURL } from '@/services/settings';
 import { FiArrowUpRight, FiMap } from 'vue-icons-plus/fi';
 
 const repeatEndOptions = [
@@ -71,7 +72,7 @@ const isReadonly = computed(
   () => cachedCalendars.value.find((calendar) => calendar.name === thisModal.event.value?.calendar)?.readonly ?? false,
 );
 const selectedTagColor = computed(() => getEventColorCSSVariable(toColorId(getTag(form.calendar, form.tagId)?.color)));
-const locationTarget = computed(() => locationLink(form.location));
+const locationTarget = computed(() => locationLink(form.location, mapURL()));
 
 const form = reactive({
   title: '',

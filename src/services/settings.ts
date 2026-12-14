@@ -1,6 +1,6 @@
 import { useStorage } from '@vueuse/core';
 import { watch } from 'vue';
-import { CALENDAR_VIEWS, LANGUAGES, THEMES } from '@/constants.ts';
+import { CALENDAR_VIEWS, LANGUAGES, MAP_PROVIDERS, THEMES } from '@/constants.ts';
 import { type HourNumbers, type WeekdayNumbers, Settings as LuxonSettings } from 'luxon';
 import { type ColorId } from '@/colors';
 
@@ -9,6 +9,7 @@ export type CalendarView = (typeof CALENDAR_VIEWS)[number];
 type Theme = (typeof THEMES)[number];
 type HourCycle = 'h12' | 'h23';
 type Lang = (typeof LANGUAGES)[number]['code'];
+type MapProvider = keyof typeof MAP_PROVIDERS | 'custom';
 
 type UserSettings = {
   theme: Theme;
@@ -22,6 +23,8 @@ type UserSettings = {
   defaultEventColor: ColorId;
   untaggedColors: Record<string, ColorId>;
   corsProxyURL: string;
+  mapProvider: MapProvider;
+  customMapURL: string;
 };
 
 // default settings
@@ -39,6 +42,8 @@ export const settings = useStorage<UserSettings>(
     defaultEventColor: 'gray',
     untaggedColors: {},
     corsProxyURL: 'https://cors-proxy.firu.dev',
+    mapProvider: 'google',
+    customMapURL: '',
   },
   localStorage,
   { mergeDefaults: true },
@@ -51,6 +56,12 @@ watch(
   },
 );
 LuxonSettings.defaultLocale = settings.value.language;
+
+export function mapURL(): string {
+  const { mapProvider, customMapURL } = settings.value;
+  if (mapProvider === 'custom') return customMapURL.trim() || MAP_PROVIDERS.google.url;
+  return MAP_PROVIDERS[mapProvider]?.url ?? MAP_PROVIDERS.google.url;
+}
 
 // -------------------------- theme --------------------------
 function getSystemThemePreference() {

@@ -14,6 +14,9 @@
     "dragPrecision": "Přesnost při tažení",
     "hourRange": "Rozmezí hodin",
     "defaultColor": "Výchozí barva událostí",
+    "maps": "Mapy",
+    "customMap": "Vlastní",
+    "mapURL": "Vlastní URL",
     "dataManagement": {
       "title": "Správa dat",
       "export": "Exportovat",
@@ -34,7 +37,7 @@
     "description": "Popis",
     "location": "Lokace",
     "openLink": "Otevřít odkaz",
-    "showOnMap": "Zobrazit v Google Mapách",
+    "showOnMap": "Zobrazit na mapě",
     "from": "Od",
     "to": "Do",
     "entireDay": "Celý den",
