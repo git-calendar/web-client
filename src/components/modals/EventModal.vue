@@ -71,7 +71,6 @@ const isReadonly = computed(
   () => cachedCalendars.value.find((calendar) => calendar.name === thisModal.event.value?.calendar)?.readonly ?? false,
 );
 const selectedTagColor = computed(() => getEventColorCSSVariable(toColorId(getTag(form.calendar, form.tagId)?.color)));
-// the location's web link, or a map search for it
 const locationTarget = computed(() => locationLink(form.location));
 
 const form = reactive({
@@ -627,7 +626,6 @@ onMounted(async () => {
             v-model="form.location"
             :class="{ 'has-link': locationTarget }"
           />
-          <!-- a link, not a button: a disabled fieldset (read-only calendars) does not disable links -->
           <a
             v-if="locationTarget"
             class="location-link"
