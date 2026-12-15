@@ -14,6 +14,9 @@
     "dragPrecision": "Drag precision",
     "hourRange": "Hour range",
     "defaultColor": "Default event color",
+    "maps": "Maps",
+    "customMap": "Custom",
+    "mapURL": "Custom URL",
     "dataManagement": {
       "title": "Data management",
       "export": "Export",
@@ -33,6 +36,8 @@
     "title": "Title",
     "description": "Description",
     "location": "Location",
+    "openLink": "Open link",
+    "showOnMap": "Show on map",
     "from": "From",
     "to": "To",
     "entireDay": "Entire day",

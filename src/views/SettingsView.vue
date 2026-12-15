@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useTranslation } from '@/composables/useTranslation';
 import { DateTime, type WeekdayNumbers } from 'luxon';
-import { DRAG_PRECISIONS, LANGUAGES, THEMES } from '@/constants';
+import { DRAG_PRECISIONS, LANGUAGES, MAP_PROVIDERS, THEMES } from '@/constants';
 import { CalendarCore } from '@/wasm/core-wrapper';
 import { useAlertModal } from '@/composables/modals/useAlertModal';
 import { settings } from '@/services/settings';
@@ -101,6 +101,19 @@ function formatHour(hour: number): string {
       />
     </label>
 
+    <label>
+      {{ $t('settings.maps') }}:
+      <select name="map-provider" v-model="settings.mapProvider">
+        <option v-for="(provider, id) in MAP_PROVIDERS" :key="id" :value="id">{{ provider.label }}</option>
+        <option value="custom">{{ $t('settings.customMap') }}</option>
+      </select>
+    </label>
+
+    <label v-if="settings.mapProvider === 'custom'" class="sub-setting">
+      {{ $t('settings.mapURL') }}:
+      <input type="text" name="map-url" v-model="settings.customMapURL" placeholder="https://...?q=${location}" />
+    </label>
+
     <DataManagement />
   </form>
 </template>
@@ -130,10 +143,15 @@ form {
       cursor: auto;
     }
 
-    > input[name='cors-proxy'] {
+    > input:is([name='cors-proxy'], [name='map-url']) {
       width: 12rem;
     }
   }
+}
+
+.sub-setting {
+  padding-left: 1.5rem;
+  margin-top: -0.5rem;
 }
 
 .default-color {
