@@ -114,6 +114,11 @@
     "short": "T",
     "long": "Today"
   },
+  "syncStatus": {
+    "offline": "Offline",
+    "idle": "Synced",
+    "syncing": "Syncing..."
+  },
   "actions": {
     "createCalendar": "Create calendar",
     "editCalendar": "Edit calendar {name}",

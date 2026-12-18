@@ -1,14 +1,8 @@
 <script setup lang="ts">
 import { FiSettings, FiGithub, FiHelpCircle } from 'vue-icons-plus/fi';
 import { useSlots } from 'vue';
-import { LuRefreshCcw } from 'vue-icons-plus/lu';
-import { syncAllWrapper } from '@/services/gitSync';
 
 const slots = useSlots();
-
-function syncAndReload() {
-  void syncAllWrapper();
-}
 </script>
 
 <template>
@@ -33,14 +27,6 @@ function syncAndReload() {
       <router-link to="/guide" title="Guide" aria-label="Guide">
         <FiHelpCircle />
       </router-link>
-      <button
-        type="button"
-        :title="$t('actions.syncCalendars')"
-        :aria-label="$t('actions.syncCalendars')"
-        @click="syncAndReload"
-      >
-        <LuRefreshCcw />
-      </button>
       <a
         href="https://github.com/git-calendar"
         target="_blank"
@@ -67,14 +53,6 @@ aside {
   padding: 0.5rem;
 
   background-color: var(--sidebar-color);
-
-  button {
-    background-color: var(--sidebar-btn-bg-color);
-
-    &:hover:not(:focus-visible):not(:disabled) {
-      background-color: var(--sidebar-btn-bg-hover-color);
-    }
-  }
 }
 
 #links {

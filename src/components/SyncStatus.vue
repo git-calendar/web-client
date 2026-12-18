@@ -1,74 +1,44 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import { FiCloud, FiCloudOff } from 'vue-icons-plus/fi';
+import { LuRefreshCcw } from 'vue-icons-plus/lu';
 import { useOnlineStatus } from '@/composables/useOnlineStatus';
-import { gitSyncStatus } from '@/services/gitSync';
+import { gitSyncStatus, syncAllWrapper } from '@/services/gitSync';
 
 const { isOnline } = useOnlineStatus();
-
-const displayStatus = computed(() => {
-  if (!isOnline.value) return 'offline';
-
-  return gitSyncStatus.value;
-});
-
-const statusLabel = computed(() => {
-  if (!isOnline.value) return 'Offline';
-
-  switch (gitSyncStatus.value) {
-    case 'idle':
-      return 'Git sync idle';
-    case 'syncing':
-      return 'Syncing git remotes';
-    default:
-      return 'Wierd state';
-  }
-});
+const status = computed(() => (isOnline.value ? gitSyncStatus.value : 'offline'));
 </script>
 
 <template>
-  <div class="git-sync-box" :title="statusLabel" :aria-label="statusLabel">
-    <span class="git-sync-dot" :class="`status-${displayStatus}`" role="status" />
-  </div>
+  <button
+    type="button"
+    class="sync-status"
+    :title="$t(`syncStatus.${status}`)"
+    :aria-label="$t(`syncStatus.${status}`)"
+    :aria-description="$t('actions.syncCalendars')"
+    :disabled="status === 'syncing'"
+    @click="syncAllWrapper()"
+  >
+    <FiCloudOff v-if="status === 'offline'" class="offline" />
+    <LuRefreshCcw v-else-if="status === 'syncing'" class="syncing" />
+    <FiCloud v-else />
+  </button>
 </template>
 
 <style scoped>
-.git-sync-box {
-  height: 100%;
-  aspect-ratio: 1 / 1;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: help;
+.offline {
+  color: var(--git-color);
 }
 
-.git-sync-dot {
-  display: inline-block;
-  width: 0.6rem;
-  height: 0.6rem;
-  border-radius: 50%;
-  box-shadow: 0 0 0 3px var(--glow);
-  background: var(--dot);
+@media (prefers-reduced-motion: no-preference) {
+  .syncing {
+    animation: sync-rotation 1.2s linear infinite;
+  }
 }
 
-.status-offline {
-  --dot: #ef4444;
-  --glow: rgb(239 68 68 / 0.18);
-}
-
-.status-idle {
-  --dot: #22c55e;
-  --glow: rgb(34 197 94 / 0.18);
-}
-
-.status-syncing {
-  --dot: #f97316;
-  --glow: rgb(249 115 22 / 0.2);
-  animation: dot-breathe 1s ease-in-out infinite;
-}
-
-@keyframes dot-breathe {
-  50% {
-    transform: scale(1.25);
+@keyframes sync-rotation {
+  to {
+    transform: rotate(-360deg);
   }
 }
 </style>

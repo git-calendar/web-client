@@ -114,6 +114,11 @@
     "short": "D",
     "long": "Dnes"
   },
+  "syncStatus": {
+    "offline": "Offline",
+    "idle": "Synchronizováno",
+    "syncing": "Synchronizace..."
+  },
   "actions": {
     "createCalendar": "Vytvořit kalendář",
     "editCalendar": "Upravit kalendář {name}",

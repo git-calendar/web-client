@@ -195,25 +195,21 @@ header {
 
 #view-nav-btns {
   display: flex;
+}
 
-  button {
-    width: 1.8rem;
-    height: 1.8rem;
+#view-nav-btns button,
+.sync-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.8rem;
+  height: 1.8rem;
+  padding: 0.25rem;
+  background: transparent;
 
-    padding: 7%;
-    border-radius: var(--small-border-radius);
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    color: var(--text-color);
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    &:hover {
-      background-color: var(--sidebar-hover-color);
-    }
+  &:hover:not(:disabled) {
+    background-color: var(--sidebar-hover-color);
   }
 }
 </style>
